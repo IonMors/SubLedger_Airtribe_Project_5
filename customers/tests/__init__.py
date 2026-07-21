@@ -1,0 +1,3 @@
+"""
+Customers tests package.
+"""

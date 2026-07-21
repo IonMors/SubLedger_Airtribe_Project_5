@@ -1,0 +1,3 @@
+"""
+Common models package.
+"""
