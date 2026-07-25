@@ -1,3 +1,4 @@
+from billing.models.subscription import SubscriptionStatus
 from billing.repositories.plan import PlanRepository
 from billing.repositories.subscription import SubscriptionRepository
 from customers.repositories.customer import CustomerRepository
@@ -49,3 +50,29 @@ class SubscriptionService:
     def list_subscriptions():
 
         return SubscriptionRepository.list()
+
+    @staticmethod
+    def get_subscription(subscription_id):
+
+        subscription = SubscriptionRepository.get_by_id(
+            subscription_id
+        )
+
+        if not subscription:
+            raise ValueError("Subscription not found.")
+
+        return subscription
+
+    @staticmethod
+    def cancel_subscription(subscription_id):
+
+        subscription = SubscriptionRepository.get_by_id(
+            subscription_id
+        )
+
+        if not subscription:
+            raise ValueError("Subscription not found.")
+
+        subscription.status = SubscriptionStatus.CANCELLED
+
+        return SubscriptionRepository.save(subscription)
