@@ -1,3 +1,11 @@
 from django.urls import path
 
-urlpatterns = []
+from customers.views.customer import CustomerAPIView
+
+urlpatterns = [
+    path(
+        "",
+        CustomerAPIView.as_view(),
+        name="customers",
+    ),
+]
