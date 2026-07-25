@@ -7,7 +7,7 @@ class Customer(BaseModel):
         unique=True,
         db_index=True
     )
-
+    
     is_active = models.BooleanField(default=True)
 
     class Meta:

@@ -29,3 +29,28 @@ class InvoiceGenerateAPIView(APIView):
             InvoiceSerializer(invoice).data,
             status=status.HTTP_201_CREATED,
         )
+
+class InvoiceAPIView(APIView):
+
+    def get(self, request):
+
+        invoices = InvoiceService.list_invoices()
+
+        serializer = InvoiceSerializer(
+            invoices,
+            many=True,
+        )
+
+        return Response(serializer.data)
+
+class InvoiceDetailAPIView(APIView):
+
+    def get(self, request, invoice_id):
+
+        invoice = InvoiceService.get_invoice(
+            invoice_id
+        )
+
+        return Response(
+            InvoiceSerializer(invoice).data
+        )

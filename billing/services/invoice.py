@@ -1,3 +1,4 @@
+from customers.models import customer
 from datetime import timedelta
 
 from django.utils import timezone
@@ -28,6 +29,7 @@ class InvoiceService:
         today = timezone.now().date()
 
         invoice = InvoiceRepository.create(
+            customer = subscription.customer,
             subscription=subscription,
             amount_due=subscription.plan.price,
             amount_paid=0,
@@ -42,5 +44,22 @@ class InvoiceService:
             subscription.customer,
             invoice,
         )
+    
+    @staticmethod
+    def list_invoices():
+
+        return InvoiceRepository.list()
+
+    @staticmethod
+    def get_invoice(invoice_id):
+
+        invoice = InvoiceRepository.get_by_id(
+            invoice_id
+        )
+
+        if not invoice:
+            raise ValueError(
+                "Invoice not found."
+            )
 
         return invoice

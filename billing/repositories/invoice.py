@@ -17,3 +17,10 @@ class InvoiceRepository:
     def save(invoice):
         invoice.save()
         return invoice
+
+    @staticmethod
+    def list():
+        return Invoice.objects.select_related(
+            "subscription",
+            "customer",
+        ) .order_by("-created_at")

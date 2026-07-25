@@ -8,13 +8,25 @@ class LedgerRepository:
         return LedgerEntry.objects.create(**kwargs)
 
     @staticmethod
+    def list():
+
+        return (
+            LedgerEntry.objects
+            .select_related(
+                "customer",
+                "invoice",
+            )
+            .order_by("-created_at")
+        )
+
+    @staticmethod
     def get_by_reference(reference_id):
         return LedgerEntry.objects.filter(
             reference_id=reference_id
         ).first()
 
     @staticmethod
-    def list_by_customer(customer):
+    def list_by_customer(customer_id):
         return LedgerEntry.objects.filter(
-            customer=customer
+            customer=customer_id
         ).order_by("-created_at")

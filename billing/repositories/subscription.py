@@ -1,3 +1,4 @@
+from billing.models.subscription import SubscriptionStatus
 from billing.models.subscription import Subscription
 
 
@@ -25,7 +26,7 @@ class SubscriptionRepository:
         return Subscription.objects.filter(
             customer=customer,
             plan=plan,
-            status="ACTIVE",
+            status=SubscriptionStatus.ACTIVE,
         ).first()
     
     @staticmethod

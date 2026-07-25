@@ -1,3 +1,7 @@
+from billing.views.payment import PaymentListAPIView
+from billing.views.payment import PaymentDetailAPIView
+from billing.views.invoice import InvoiceDetailAPIView
+from billing.views.invoice import InvoiceAPIView
 from django.urls import path
 from billing.views.subscription import SubscriptionAPIView, SubscriptionDetailAPIView, SubscriptionCancelAPIView
 from billing.views.plan import PlanAPIView, PlanDetailAPIView
@@ -34,7 +38,12 @@ urlpatterns = [
         "subscriptions/<int:subscription_id>/cancel/",
         SubscriptionCancelAPIView.as_view(),
     ),
-    
+
+    path(
+        "invoices/",
+        InvoiceAPIView.as_view(),
+    ),
+
     path(
         "invoices/generate/",
         InvoiceGenerateAPIView.as_view(),
@@ -42,9 +51,24 @@ urlpatterns = [
     ),
 
     path(
+    "invoices/<int:invoice_id>/",
+    InvoiceDetailAPIView.as_view(),
+    ),
+
+    path(
     "payments/",
     PaymentAPIView.as_view(),
     name="payment-create",
+),
+
+    path(
+    "payments/",
+    PaymentListAPIView.as_view(),
+),
+
+path(
+    "payments/<int:payment_id>/",
+    PaymentDetailAPIView.as_view(),
 ),
 
 ]

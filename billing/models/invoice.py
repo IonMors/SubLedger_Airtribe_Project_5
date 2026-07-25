@@ -1,3 +1,4 @@
+from customers.models.customer import Customer
 from decimal import Decimal
 
 from django.db import models
@@ -40,6 +41,12 @@ class Invoice(BaseModel):
         max_length=20,
         choices=InvoiceStatus.choices,
         default=InvoiceStatus.DRAFT,
+    )
+
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.PROTECT,
+        related_name="invoices",
     )
 
     period_start = models.DateField()

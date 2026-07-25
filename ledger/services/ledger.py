@@ -42,3 +42,14 @@ class LedgerService:
                 "payment_attempt_id": payment_attempt.id,
             },
         )
+
+    @staticmethod
+    def list_entries():
+
+        return LedgerRepository.list()
+
+
+    @staticmethod
+    def customer_entries(customer_id):
+
+        return LedgerRepository.list_by_customer(customer_id)

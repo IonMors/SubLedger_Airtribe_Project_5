@@ -35,7 +35,7 @@ class PaymentService:
         payment = PaymentRepository.create(
             invoice=invoice,
             amount=data["amount"],
-            currency=data["currency"],
+            currency=invoice.currency,
             status=data["status"],
             provider_reference=data["provider_reference"],
             failure_reason=data.get(
@@ -73,5 +73,17 @@ class PaymentService:
             invoice,
             payment,
         )
+    @staticmethod
+    def list_payments():
+        return PaymentRepository.list()
 
+
+    @staticmethod
+    def get_payment(payment_id):
+
+        payment = PaymentRepository.get_by_id(payment_id)
+
+        if not payment:
+            raise ValueError("Payment not found.")
+        
         return payment
