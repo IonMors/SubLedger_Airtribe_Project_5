@@ -4,6 +4,10 @@ from billing.models.plan import Plan
 class PlanRepository:
 
     @staticmethod
+    def create(**kwargs):
+        return Plan.objects.create(**kwargs)
+
+    @staticmethod
     def get_by_id(plan_id):
         return Plan.objects.filter(id=plan_id).first()
 
@@ -15,9 +19,10 @@ class PlanRepository:
         ).first()
 
     @staticmethod
-    def create(**kwargs):
-        return Plan.objects.create(**kwargs)
-
-    @staticmethod
     def list():
         return Plan.objects.all()
+
+    @staticmethod
+    def save(plan):
+        plan.save()
+        return plan

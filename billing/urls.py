@@ -1,6 +1,6 @@
 from django.urls import path
-from billing.views.subscription import SubscriptionAPIView
-from billing.views.plan import PlanListCreateAPIView
+from billing.views.subscription import SubscriptionAPIView, SubscriptionDetailAPIView, SubscriptionCancelAPIView
+from billing.views.plan import PlanAPIView, PlanDetailAPIView
 from billing.views.invoice import InvoiceGenerateAPIView
 from billing.views.payment import PaymentAPIView
 
@@ -8,16 +8,33 @@ urlpatterns = [
 
     path(
         "plans/",
-        PlanListCreateAPIView.as_view(),
+        PlanAPIView.as_view(),
         name="plan-list-create",
     ),
 
     path(
-        "subscriptions/",
-        SubscriptionAPIView.as_view(),
-        name="subscription-create",
+        "plans/<int:plan_id>/",
+        PlanDetailAPIView.as_view(),
+        name="plan-detail",
     ),
 
+
+    path(
+        "subscriptions/",
+        SubscriptionAPIView.as_view(),
+        name="subscription",
+    ),
+
+    path(
+    "subscriptions/<int:subscription_id>/",
+    SubscriptionDetailAPIView.as_view(),
+    ),
+
+    path(
+        "subscriptions/<int:subscription_id>/cancel/",
+        SubscriptionCancelAPIView.as_view(),
+    ),
+    
     path(
         "invoices/generate/",
         InvoiceGenerateAPIView.as_view(),

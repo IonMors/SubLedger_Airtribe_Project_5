@@ -51,3 +51,51 @@ class SubscriptionService:
             kwargs["start_date"] = data["start_date"]
 
         return SubscriptionRepository.create(**kwargs)
+    
+    @staticmethod
+    def list_subscriptions():
+
+        return SubscriptionRepository.list()
+
+
+    @staticmethod
+    def get_subscription(subscription_id):
+
+        subscription = SubscriptionRepository.get_by_id(
+            subscription_id
+        )
+
+        if not subscription:
+            raise ValueError(
+                "Subscription not found."
+            )
+
+        return subscription
+
+
+    @staticmethod
+    def cancel_subscription(subscription_id):
+
+        subscription = SubscriptionRepository.get_by_id(
+            subscription_id
+        )
+
+        if not subscription:
+            raise ValueError(
+                "Subscription not found."
+            )
+
+        if subscription.status != SubscriptionStatus.ACTIVE:
+            raise ValueError(
+                "Subscription is not active."
+            )
+
+        subscription.status = (
+            SubscriptionStatus.CANCELLED
+        )
+
+        subscription.end_date = timezone.now().date()
+
+        return SubscriptionRepository.save(
+            subscription
+        )

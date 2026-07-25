@@ -14,9 +14,21 @@ class SubscriptionRepository:
         ).first()
 
     @staticmethod
+    def list():
+        return Subscription.objects.select_related( # Performing SQL join
+            "customer",
+            "plan",
+        )
+
+    @staticmethod
     def get_active_subscription(customer, plan):
         return Subscription.objects.filter(
             customer=customer,
             plan=plan,
             status="ACTIVE",
         ).first()
+    
+    @staticmethod
+    def save(subscription):
+        subscription.save()
+        return subscription
