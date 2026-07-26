@@ -16,6 +16,7 @@ class LedgerRepository:
                 "customer",
                 "invoice",
             )
+            .all()
             .order_by("-created_at")
         )
 
@@ -27,6 +28,12 @@ class LedgerRepository:
 
     @staticmethod
     def list_by_customer(customer_id):
-        return LedgerEntry.objects.filter(
-            customer=customer_id
-        ).order_by("-created_at")
+        return (
+            LedgerEntry.objects
+            .select_related(
+                "customer",
+                "invoice",
+            )
+            .filter(customer_id=customer_id)
+            .order_by("-created_at")
+        )

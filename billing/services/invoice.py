@@ -44,6 +44,8 @@ class InvoiceService:
             subscription.customer,
             invoice,
         )
+
+        return invoice
     
     @staticmethod
     def list_invoices():

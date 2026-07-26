@@ -47,6 +47,8 @@ class Invoice(BaseModel):
         Customer,
         on_delete=models.PROTECT,
         related_name="invoices",
+        null=True,
+        blank=True,
     )
 
     period_start = models.DateField()

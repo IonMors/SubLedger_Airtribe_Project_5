@@ -1,4 +1,3 @@
-from billing.views.payment import PaymentListAPIView
 from billing.views.payment import PaymentDetailAPIView
 from billing.views.invoice import InvoiceDetailAPIView
 from billing.views.invoice import InvoiceAPIView
@@ -61,10 +60,6 @@ urlpatterns = [
     name="payment-create",
 ),
 
-    path(
-    "payments/",
-    PaymentListAPIView.as_view(),
-),
 
 path(
     "payments/<int:payment_id>/",

@@ -4,5 +4,5 @@ from ledger.views.ledger import CustomerLedgerAPIView, LedgerAPIView
 
 urlpatterns = [
     path("", LedgerAPIView.as_view(), name="ledger-list"),
-    path("<int:customer_id>/", CustomerLedgerAPIView.as_view(), name="customer-ledger"),
+    path("customer/<int:customer_id>/", CustomerLedgerAPIView.as_view(), name="customer-ledger"),
 ]

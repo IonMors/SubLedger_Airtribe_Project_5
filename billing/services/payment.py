@@ -73,6 +73,9 @@ class PaymentService:
             invoice,
             payment,
         )
+
+        return payment
+
     @staticmethod
     def list_payments():
         return PaymentRepository.list()

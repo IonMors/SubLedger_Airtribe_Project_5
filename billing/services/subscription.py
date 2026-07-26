@@ -1,3 +1,5 @@
+from django.utils import timezone
+
 from billing.models.subscription import SubscriptionStatus
 from billing.repositories.plan import PlanRepository
 from billing.repositories.subscription import SubscriptionRepository
@@ -38,11 +40,13 @@ class SubscriptionService:
                 "Customer already has an active subscription."
             )
 
+        start_date = data.get("start_date") or timezone.localdate()
+
         return SubscriptionRepository.create(
             customer=customer,
             plan=plan,
-            status=data["status"],
-            start_date=data["start_date"],
+            status=SubscriptionStatus.ACTIVE,
+            start_date=start_date,
             end_date=data.get("end_date"),
         )
 

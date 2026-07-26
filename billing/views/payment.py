@@ -8,6 +8,17 @@ from billing.services.payment import PaymentService
 
 class PaymentAPIView(APIView):
 
+    def get(self, request):
+
+        payments = PaymentService.list_payments()
+
+        return Response(
+            PaymentSerializer(
+                payments,
+                many=True,
+            ).data
+        )
+
     def post(self, request):
 
         serializer = PaymentSerializer(
@@ -27,18 +38,7 @@ class PaymentAPIView(APIView):
             status=status.HTTP_201_CREATED,
         )
 
-class PaymentListAPIView(APIView):
 
-    def get(self, request):
-
-        payments = PaymentService.list_payments()
-
-        return Response(
-            PaymentSerializer(
-                payments,
-                many=True,
-            ).data
-        )
 
 class PaymentDetailAPIView(APIView):
 
