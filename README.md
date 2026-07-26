@@ -25,9 +25,10 @@ The system uses a strict **4-layer architectural pattern** (`View → Serializer
 
 ## Tech Stack
 
-- **Language**: Python 3.10+
+- **Language**: Python 3.10+ / 3.13
 - **Framework**: Django 5.2, Django REST Framework (DRF)
-- **Database**: SQLite (Development / Testing) / PostgreSQL compatible
+- **Database**: PostgreSQL 16 (Docker) / SQLite (Local Fallback)
+- **Containerization**: Docker & Docker Compose
 - **Testing**: Django `TestCase` unit test framework
 
 ---
@@ -95,6 +96,10 @@ SubLedger_Airtribe_Project_5/
 ├── config/                       # Project settings and root URL dispatcher
 │   ├── settings.py
 │   └── urls.py
+├── Dockerfile                    # Container build configuration
+├── docker-compose.yml            # Multi-container orchestrator (Django API + PostgreSQL)
+├── .dockerignore                 # Docker build exclusion rules
+├── .env                          # Environment configuration variables
 ├── manage.py
 └── requirements.txt
 ```
@@ -248,10 +253,36 @@ erDiagram
 
 ### Prerequisites
 
-- Python 3.10+
-- Virtual Environment (`venv`)
+- **Option A (Docker)**: Docker Desktop & Docker Compose
+- **Option B (Local)**: Python 3.10+ & Virtual Environment (`venv`)
 
-### Setup Instructions
+---
+
+### Option 1: Running with Docker Compose (Recommended - PostgreSQL)
+
+1. **Clone the repository & enter workspace**:
+   ```bash
+   cd SubLedger_Airtribe_Project_5
+   ```
+
+2. **Start containers via Docker Compose**:
+   ```bash
+   docker compose up --build
+   ```
+   This will:
+   - Spin up a **PostgreSQL 16** database container (`subledger-db`) on port `5432`
+   - Build the **Python 3.13 / Django API** container (`subledger-api`)
+   - Automatically run migrations (`python manage.py migrate`)
+   - Start the server on `http://localhost:8000/`
+
+3. **Stop containers**:
+   ```bash
+   docker compose down
+   ```
+
+---
+
+### Option 2: Running Locally (SQLite Fallback)
 
 1. **Clone the repository & enter workspace**:
    ```bash
