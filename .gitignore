@@ -162,6 +162,3 @@ Thumbs.db
 *.swp
 *.swo
 *~
-
-# Project docs (generated)
-PROJECT_ARCHITECTURE.md
